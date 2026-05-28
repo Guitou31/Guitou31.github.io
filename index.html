@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fenelion — Portail</title>
+  <meta name="description" content="Portail des projets de Fenelion : aides de jeu, outils et créations diverses.">
+  <style>
+    :root {
+      --bg: #1a1a1f;
+      --bg-card: #25252d;
+      --bg-card-hover: #2f2f38;
+      --ink: #eae4d8;
+      --ink-soft: #b8b0a0;
+      --ink-mute: #807868;
+      --accent: #c97070;
+      --accent-soft: #f0a8a8;
+      --border: #3a3a44;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-soft);
+    }
+    header .tagline {
+      margin: 0.4rem 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      font-style: italic;
+    }
+    main {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      width: 100%;
+    }
+    main h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-mute);
+      margin: 0 0 1rem;
+      font-weight: 600;
+    }
+    .projects {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .project {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0;
+      transition: transform 0.12s, background 0.12s, border-color 0.12s;
+    }
+    .project.active:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+    .project a {
+      display: block;
+      padding: 1.1rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.1rem;
+      color: var(--accent-soft);
+    }
+    .project p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .project .cta {
+      display: inline-block;
+      margin-top: 0.6rem;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+    .project.upcoming {
+      opacity: 0.55;
+    }
+    .project.upcoming h3 { color: var(--ink-soft); }
+    .project.upcoming .cta { color: var(--ink-mute); font-style: italic; }
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--ink-mute);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--accent-soft); }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      main { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fenelion</h1>
+    <p class="tagline">Portail des projets &amp; aides de jeu</p>
+  </header>
+
+  <main>
+    <h2>Projets disponibles</h2>
+    <ul class="projects">
+      <li class="project active">
+        <a href="/7mers/">
+          <h3>Bréviaire 7ème Mer</h3>
+          <p>Aides de jeu pour Maître de Jeu : écoles de Spadassin, entraînements, et plus à venir. Système 1ère édition, univers 2ème édition.</p>
+          <span class="cta">Ouvrir →</span>
+        </a>
+      </li>
+      <li class="project upcoming">
+        <a>
+          <h3>Autres projets</h3>
+          <p>D'autres aides de jeu et outils suivront sur ce portail.</p>
+          <span class="cta">À venir</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    <small>
+      fenelion.fr · code source sur
+      <a href="https://github.com/Guitou31" target="_blank" rel="noopener">GitHub</a>
+    </small>
+  </footer>
+</body>
+</html>
